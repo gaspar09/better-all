@@ -428,9 +428,7 @@ export function all<T extends Record<string, any>>(
           : Promise<ReturnType<T[K]>>
       }
       $signal: AbortSignal
-    }> & {
-      [P in keyof T]: T[P] extends (...args: any[]) => any ? T[P] : never
-    },
+    }>,
   options?: ExecutionOptions
 ): Promise<AllResult<T>> {
   return executeTasksInternal(tasks, false, options) as Promise<AllResult<T>>
@@ -466,9 +464,7 @@ export function allSettled<T extends Record<string, any>>(
           : Promise<ReturnType<T[K]>>
       }
       $signal: AbortSignal
-    }> & {
-      [P in keyof T]: T[P] extends (...args: any[]) => any ? T[P] : never
-    },
+    }>,
   options?: ExecutionOptions
 ): Promise<AllSettledResult<T>> {
   return executeTasksInternal(tasks, true, options) as Promise<
